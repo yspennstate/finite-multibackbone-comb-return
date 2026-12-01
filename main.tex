@@ -1,0 +1,342 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,microtype,placeins}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\ip}[2]{\langle #1, #2 \rangle}
+
+\title[Return probabilities on finite weighted combs]{Return probabilities on a comb with finitely many weighted backbones}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yspennstate@gmail.com}
+\subjclass[2020]{60G50, 60J10, 05C81}
+\keywords{comb lattice, anisotropic random walk, return probability, resolvent comparison, Tauberian theorem}
+
+\begin{document}
+
+\begin{abstract}
+For a nearest-neighbor random walk on $\mathbb{Z}^2$ whose horizontal steps are permitted on a fixed finite nonempty set of levels $B \subset \mathbb{Z}$, we determine the exact leading even-time return probability asymptotic. If each vertical step at level $j$ has probability $p_j \in (0, 1/2)$ for $j \in B$ (and $p_j = 1/2$ off $B$) and each horizontal step has probability $1/2 - p_j$, set $a_j = (2 p_j)^{-1} - 1$ and $A = \sum_{j \in B} a_j > 0$. We prove that $\mathbb{P}_o(C_{2n} = o) \sim (2 p_0)^{-1} (\sqrt{2 A}\,\Gamma(1/4))^{-1} n^{-3/4}$ (including when $0 \notin B$, where $2 p_0 = 1$). The proof establishes an explicit uniform additive comparison for the one-dimensional fiber resolvents, integrates it to obtain two-sided generating-function bounds, and uses reversibility to supply the monotonicity required by Karamata's Tauberian theorem. We recover the known one-backbone constant $\sqrt{2} / \Gamma(1/4)$, clarify a factor-of-two discrepancy in a printed survey formula, and rule out several uniform strengthenings.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main results}\label{sec:intro}
+
+Let $B \subset \Z$ be a fixed finite nonempty set of horizontal backbone heights, and assign probabilities $0 < p_j < 1/2$ for $j \in B$ and $p_j = 1/2$ for $j \notin B$. Consider the nearest-neighbor random walk $C_k = (C_1(k), C_2(k))$ on $\Z^2$ started at the origin $o = (0, 0)$ that moves from $(x, j)$ to $(x, j \pm 1)$ with probability $p_j$ each and to $(x \pm 1, j)$ with probability $q_j = 1/2 - p_j$ each. All parameters and backbone locations are held fixed as $k \to \infty$. Define
+\begin{equation}\label{eq:parameters}
+a_j = \frac{1}{2 p_j} - 1, \qquad m_j = 1 + a_j = \frac{1}{2 p_j}, \qquad A = \sum_{j \in B} a_j > 0, \qquad M = \sum_{j \in B} a_j |j|.
+\end{equation}
+In particular, $a_j = 0$ and $m_j = 1$ whenever $j \notin B$.
+
+\begin{theorem}[Even-time return asymptotic for finite weighted combs]\label{thm:main}
+For every finite nonempty backbone set $B \subset \Z$ and weights $(p_j)_{j \in B}$ with $0 < p_j < 1/2$,
+\begin{equation}\label{eq:main}
+\PP_o(C_{2n} = o) \sim \frac{m_0}{\sqrt{2 A}\,\Gamma(1/4)}\, n^{-3/4}
+= \frac{1}{2 p_0 \sqrt{2 A}\,\Gamma(1/4)}\, n^{-3/4} \qquad (n \to \infty),
+\end{equation}
+while $\PP_o(C_{2n + 1} = o) = 0$ for all $n \ge 0$. For any fixed starting site $(x, j) \in \Z^2$, the same asymptotic holds with $m_j$ in place of $m_0$.
+\end{theorem}
+
+The geometric reason why the leading coefficient depends on the backbones solely through the total excess $A$ and the local reversible mass $m_0$ is transparent in Fourier space. For small horizontal frequency $\theta$ and generating-function parameter $z \uparrow 1$ (with $s = \sqrt{1 - z^2} \downarrow 0$), the free vertical walk penetrates to distance $O(1 / s) \gg \max_{j \in B} |j|$, so all finitely many backbones collapse into a single effective horizontal scatterer of combined strength $A$ at the origin up to a bounded additive resolvent error $3 M / A$ (Lemma~\ref{lem:comparison}). Reversibility guarantees that $u_{2n} = \PP_o(C_{2n} = o)$ is monotone nonincreasing, allowing a direct Tauberian passage from the singular generating-function behavior $G(z) \sim m_0 (2 A)^{-1/2} (1 - z^2)^{-1/4}$ to~\eqref{eq:main}.
+
+In the single-backbone standard comb ($B = \{0\}$, $p_0 = 1/4$, $a_0 = 1$, $m_0 = 2$), the $n^{-3/4}$ exponent and constant $\sqrt{2} / \Gamma(1/4)$ are classical results of Gerl~\cite{Gerl}, Woess~\cite[Proposition~18.4]{Woess}, and Krishnapur and Peres~\cite{KP} (see also Bertacchi and Zucca~\cite[Section~3]{BZ}). For finite weighted combs, Cs\'aki and F\"oldes~\cite[Theorem~1.1]{Kcomb} proved the strong invariance principle
+\begin{equation}\label{eq:prior}
+N^{-1/4}\bigl|C_1(N) - W_1\bigl(A \eta_2(0, N)\bigr)\bigr| + N^{-1/2}\bigl|C_2(N) - W_2(N)\bigr| = O\bigl(N^{-1/8 + \varepsilon}\bigr) \quad \text{a.s.},
+\end{equation}
+where $W_1, W_2$ are independent standard Brownian motions and $\eta_2$ is the local time of $W_2$; however,~\eqref{eq:prior} alone does not yield a point-probability local asymptotic, and the local limit theorem of~\cite[Theorem~1.1]{Local} requires $\gamma > 1$ (whereas every finite $B$ has $\gamma = 1$). Question~3 of Cs\'aki and F\"oldes~\cite[Section~4]{Survey} asks for the $K$-comb return asymptotic and for a probabilistic proof of the one-comb case; we note in Section~\ref{sec:single} that~\cite[Equation~(23)]{Survey} prints $1 / (\sqrt{2}\,\Gamma(1/4))$, which is smaller by a factor of $2$ for the transition kernel above. Here we provide a complete analytic derivation of~\eqref{eq:main} for arbitrary finite $B$ and weights $(p_j)$, while leaving a purely probabilistic proof open. Figure~\ref{fig:geometry} illustrates a three-backbone weighted comb, and Table~\ref{tab:notation} summarizes our notation.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig1_multibackbone_comb_geometry.pdf}
+\caption{Finite weighted multibackbone comb with $a_{-2} = 1/2$, $a_0 = 2$, and $a_3 = 4$ ($A = 13/2$). Vertical edges exist at all heights; horizontal edges occur only on $B$, with step probabilities $p_j = 1 / (2 m_j)$ vertically and $q_j = a_j / (2 m_j)$ horizontally.}
+\label{fig:geometry}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of notation (environmental parameters are fixed as $n \to \infty$).}
+\label{tab:notation}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{.26\textwidth}p{.68\textwidth}@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$C_k = (C_1(k), C_2(k)), o$ & Walk position at step $k$, started at $o = (0, 0)$ \\
+$B, p_j, q_j$ & Finite nonempty backbone set, vertical prob $p_j$, horizontal prob $q_j = 1/2 - p_j$ \\
+$a_j, m_j, A, M$ & Excess $(2p_j)^{-1} - 1$, weight $1 + a_j$, total $A = \sum a_j$, moment $M = \sum a_j |j|$ \\
+$u_k, G(z), H(w)$ & Return prob $\PP_o(C_k = o)$, full series $\sum u_k z^k$, even series $\sum u_{2n} w^n = G(\sqrt{w})$ \\
+$s, r, \theta, t$ & $s = \sqrt{1 - z^2}$, $r = z / (1 + s)$, Fourier angle $\theta$, killing parameter $t = 1 - z\cos\theta$ \\
+$P, Q_\theta, \mathcal{M}$ & Transition operator, horizontal Fourier fiber, weight multiplication $\operatorname{diag}(m_j)$ \\
+$S, R, D, g_j$ & Vertical average $(Sf)(j) = (f(j-1)+f(j+1))/2$, $(I - zS)^{-1}$, $I - zS + t\operatorname{diag}(a)$, $(D^{-1}\delta_0)_j$ \\
+$L(z), c$ & Comparison $m_0 [2 A s + (1 + A^2) s^2]^{-1/2}$ and limit constant $m_0 / (\sqrt{2 A}\,\Gamma(1/4))$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Uniform resolvent comparison and generating-function bounds}\label{sec:resolvent}
+
+The following uniform estimate holds for all $z \in (0, 1)$ and $t \ge 0$ with no coupled scaling assumed between $z$ and $t$.
+
+\begin{lemma}[Uniform additive resolvent comparison]\label{lem:comparison}
+Let $a_j \ge 0$ have finite nonempty support with $A = \sum_j a_j > 0$ and $M = \sum_j a_j |j|$. For $0 < z < 1$ and $t \ge 0$, set $s = \sqrt{1 - z^2}$, $D = I - z S + t \operatorname{diag}(a)$, and $g_j = \ip{\delta_j}{D^{-1} \delta_0}$. Then
+\begin{align}
+&0 \le g_j, \qquad s g_0 \le 1, \qquad t \sum_j a_j g_j \le 1, \qquad |g_j - g_0| \le 2 |j|, \label{eq:basicbounds} \\
+&0 \le (s + A t) g_0 - 1 \le 3 M t, \label{eq:relativebound} \\
+&0 \le g_0 - \frac{1}{s + A t} \le \frac{3 M t}{s + A t} \le \frac{3 M}{A}. \label{eq:comparison}
+\end{align}
+When $M = 0$, the difference in~\eqref{eq:comparison} is identically zero.
+\end{lemma}
+
+\begin{proof}
+Since $\|S\| \le 1$ and $t a_j \ge 0$, $D$ is bounded, self-adjoint, and satisfies $D \ge (1 - z) I > 0$ on $\ell^2(\Z)$. Setting $r = z / (1 + s) \in (0, 1)$, we have $r + r^{-1} = 2 / z$ and $1 - z r = s$, so the free resolvent $R = (I - z S)^{-1}$ has summable kernel
+\begin{equation}\label{eq:free}
+R(j, k) = \frac{r^{|j - k|}}{s}.
+\end{equation}
+Writing $W = I + t \operatorname{diag}(a)$, the Neumann series $D^{-1} = \sum_{\ell = 0}^\infty z^\ell (W^{-1} S)^\ell W^{-1}$ has nonnegative entries bounded termwise by $R$, giving $0 \le g_j \le R(j, 0)$ and summability of $g$. Summing $D g = \delta_0$ over $j \in \Z$ gives
+\begin{equation}\label{eq:mass}
+(1 - z) \sum_j g_j + t \sum_j a_j g_j = 1,
+\end{equation}
+whence $t \sum_j a_j g_j \le 1$. Because $z + s = z + \sqrt{1 - z^2} \ge 1$, we have $(1 - r) / s = 2 / (1 + z + s) \le 1$, and therefore $|r^u - r^v| \le |u - v|(1 - r)$ yields
+\begin{equation}\label{eq:kernel_lipschitz}
+|R(j, k) - R(0, k)| \le |j|\frac{1 - r}{s} \le |j|.
+\end{equation}
+Applying~\eqref{eq:mass} and~\eqref{eq:kernel_lipschitz} to the resolvent identity $g = R \delta_0 - t R \operatorname{diag}(a) g$ gives $|g_j - g_0| \le |j|(1 + t \sum_k a_k g_k) \le 2 |j|$. Evaluating the same resolvent identity at $0$ gives
+\begin{equation}\label{eq:originidentity}
+1 = s g_0 + t \sum_j a_j r^{|j|} g_j,
+\end{equation}
+whence $s g_0 \le 1$, completing~\eqref{eq:basicbounds}.
+
+For the lower bound, Cauchy--Schwarz in the $D$-inner product yields the variational identity
+\[
+\frac{1}{g_0} = \min_{f \in \ell^2(\Z),\, f_0 = 1} \ip{f}{D f}.
+\]
+Testing $f_j = r^{|j|}$ (for which $(I - z S) f = s \delta_0$) gives $1 / g_0 \le s + t \sum_j a_j r^{2 |j|} \le s + A t$, proving $(s + A t) g_0 \ge 1$. Finally, subtracting~\eqref{eq:originidentity} from $(s + A t) g_0$ yields
+\[
+(s + A t) g_0 - 1 = t \sum_j a_j \bigl((1 - r^{|j|}) g_0 + r^{|j|}(g_0 - g_j)\bigr).
+\]
+Since $(1 - r^{|j|}) g_0 \le |j|(1 - r) g_0 \le |j| s g_0 \le |j|$ and $|g_0 - g_j| \le 2 |j|$, the sum is bounded above by $3 M t$. Dividing by $s + A t$ proves~\eqref{eq:relativebound} and~\eqref{eq:comparison}.
+\end{proof}
+
+Let $u_k = \PP_o(C_k = o)$, $G(z) = \sum_{k = 0}^\infty u_k z^k$, and $P$ be the transition operator of $C_k$. The measure $m(x, j) = m_j$ is reversible (vertical conductance $m_j p_j = 1/2$, horizontal conductance $m_j q_j = a_j / 2$) and bounded above and below by positive constants. Taking the horizontal Fourier transform produces the fiber operator $(Q_\theta f)(j) = p_j(f(j - 1) + f(j + 1)) + (1 - 2 p_j)\cos\theta\, f(j)$, which satisfies
+\begin{equation}\label{eq:fourieroperator}
+\mathcal{M}(I - z Q_\theta) = I - z S + (1 - z \cos\theta)\operatorname{diag}(a),
+\end{equation}
+where $\mathcal{M} = \operatorname{diag}(m_j)$. Thus $(I - z Q_\theta)^{-1} = [I - z S + (1 - z\cos\theta)\operatorname{diag}(a)]^{-1} \mathcal{M}$, and Fourier inversion gives
+\begin{equation}\label{eq:fourier}
+G(z) = \frac{m_0}{2\pi} \int_{-\pi}^{\pi} \ip{\delta_0}{\bigl[I - z S + (1 - z\cos\theta)\operatorname{diag}(a)\bigr]^{-1} \delta_0}\,\mathrm{d}\theta \qquad (0 < z < 1).
+\end{equation}
+
+\begin{proposition}[Two-sided generating-function bounds]\label{prop:GF}
+For every $0 < z < 1$, with $s = \sqrt{1 - z^2}$, define
+\[
+L(z) = \frac{m_0}{\sqrt{2 A s + (1 + A^2) s^2}}.
+\]
+Then
+\begin{equation}\label{eq:GFbounds}
+L(z) \le G(z) \le L(z) + \frac{3 m_0 M}{A},
+\end{equation}
+and consequently $G(z) \sim m_0 (2 A)^{-1/2} (1 - z^2)^{-1/4}$ as $z \uparrow 1$.
+\end{proposition}
+
+\begin{proof}
+In~\eqref{eq:fourier}, $t = 1 - z \cos\theta > 0$. Applying~\eqref{eq:comparison} pointwise and substituting $u = \tan(\theta / 2)$ in the comparison integral yields
+\[
+\frac{1}{2\pi} \int_{-\pi}^{\pi} \frac{\mathrm{d}\theta}{s + A - A z \cos\theta}
+= \frac{1}{\sqrt{(s + A)^2 - A^2 z^2}}
+= \frac{1}{\sqrt{2 A s + (1 + A^2) s^2}},
+\]
+while the additive error integrates to at most $3 m_0 M / A$. Since $L(z) \sim m_0 (2 A s)^{-1/2} \to \infty$ as $s \downarrow 0$, the asymptotic follows.
+\end{proof}
+
+\section{Tauberian passage and proof of Theorem~\ref{thm:main}}\label{sec:tauberian}
+
+\begin{lemma}[Monotone power-series Tauberian theorem]\label{lem:tauberian}
+Suppose $b_n \ge 0$ is nonincreasing, $\rho > 0$, $K > 0$, and $F(w) = \sum_{n = 0}^\infty b_n w^n \sim K(1 - w)^{-\rho}$ as $w \uparrow 1$. Then $b_n \sim K n^{\rho - 1} / \Gamma(\rho)$ as $n \to \infty$.
+\end{lemma}
+
+\begin{proof}
+For $h > 0$, define the measure $\mu_h = h^\rho \sum_{n = 0}^\infty b_n \delta_{h n}$ on $[0, \infty)$. For every $k > 0$,
+\[
+\int_0^\infty e^{-k x}\,\mathrm{d}\mu_h(x) = h^\rho F(e^{-k h}) \longrightarrow K k^{-\rho} \qquad (h \downarrow 0).
+\]
+Pushing the finite measure $e^{-x}\,\mathrm{d}\mu_h(x)$ forward under $y = e^{-x}$ produces measures $\nu_h$ on $[0, 1]$ whose $\ell$-th moments ($\ell \ge 0$) converge to $K(\ell + 1)^{-\rho}$, matching the pushforward of $K e^{-x} x^{\rho - 1}\,\mathrm{d}x / \Gamma(\rho)$. By Weierstrass polynomial approximation on $[0, 1]$, $\nu_h$ converges weakly to this atomless limit; integrating $y^{-1} \mathbf{1}_{[e^{-1}, 1]}(y)$ gives
+\[
+h^\rho \sum_{n \le 1 / h} b_n = \mu_h([0, 1]) \longrightarrow \frac{K}{\Gamma(\rho)} \int_0^1 x^{\rho - 1}\,\mathrm{d}x = \frac{K}{\Gamma(\rho + 1)}.
+\]
+Hence $U(N) = \sum_{n \le N} b_n \sim D N^\rho$ with $D = K / \Gamma(\rho + 1)$. For any $\lambda > 1$, monotonicity of $(b_n)$ gives
+\[
+\frac{U(\lfloor \lambda n \rfloor) - U(n)}{\lfloor \lambda n \rfloor - n}
+\le b_n
+\le \frac{U(n) - U(\lfloor n / \lambda \rfloor)}{n - \lfloor n / \lambda \rfloor}.
+\]
+Multiplying by $n^{1 - \rho}$ and letting $n \to \infty$, then $\lambda \downarrow 1$, gives $b_n \sim \rho D n^{\rho - 1} = K n^{\rho - 1} / \Gamma(\rho)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Every step flips the parity of $x + j$, so $u_{2n + 1} = 0$ and the even-time generating function $H(w) = \sum_{n = 0}^\infty u_{2n} w^n = G(\sqrt{w})$ satisfies
+\[
+H(w) \sim \frac{m_0}{\sqrt{2 A}}(1 - w)^{-1/4} \qquad (w \uparrow 1)
+\]
+by Proposition~\ref{prop:GF}. Reversibility makes $P$ a self-adjoint contraction on $\ell^2(m)$, so
+\[
+u_{2n} = \frac{1}{m_0}\ip{\delta_o}{P^{2n} \delta_o}_m = \frac{1}{m_0}\|P^n \delta_o\|_m^2
+\]
+is nonincreasing in $n$. Applying Lemma~\ref{lem:tauberian} with $\rho = 1/4$ and $K = m_0 / \sqrt{2 A}$ proves~\eqref{eq:main}. Translation in $x$ and vertical relabeling $k \mapsto k - j$ preserve $A$ while replacing $m_0$ by $m_j$ for any fixed starting vertex $(x, j)$.
+\end{proof}
+
+\section{Exact singleton formulas, obstructions, and computations}\label{sec:single}
+
+When $B = \{0\}$ with excess $a_0 = a > 0$, we have $M = 0$ and~\eqref{eq:GFbounds} is an identity:
+\begin{equation}\label{eq:singleton}
+H_a(w) = \frac{1 + a}{\sqrt{2 a \sqrt{1 - w} + (1 + a^2)(1 - w)}}.
+\end{equation}
+At $a = 1$ (the standard comb, $p_0 = 1/4$), $H_1(w) = \sqrt{2}(1 - w)^{-1/4}(1 + \sqrt{1 - w})^{-1/2}$, with initial coefficients $u_0 = 1$, $u_2 = 3/8$, $u_4 = 31/128$ and leading constant $\sqrt{2} / \Gamma(1/4) \approx 0.3900622511$ (twice the value $1 / (\sqrt{2}\,\Gamma(1/4)) \approx 0.1950311255$ printed in~\cite[Equation~(23)]{Survey}). For a single backbone at height $b$ of strength $a$, the rank-one resolvent identity gives
+\begin{equation}\label{eq:offsingleton}
+g_0 = \frac{1 - r^{2 |b|}}{s} + \frac{r^{2 |b|}}{s + a t}.
+\end{equation}
+
+Several natural sharpenings of Theorem~\ref{thm:main} fail:
+\begin{itemize}
+\item The leading constant is not determined by $A$ alone: $B = \{0\}$ and $B = \{1\}$ with $a = 1$ share $A = 1$, yet have distinct constants $\sqrt{2} / \Gamma(1/4)$ and $1 / (\sqrt{2}\,\Gamma(1/4))$ because $m_0 = 2$ versus $m_0 = 1$.
+\item Even for $B = \{0\}$, the return sequence is not monotone in $a$:~\eqref{eq:singleton} is invariant under $a \mapsto 1/a$, giving identical return sequences for $p_0 = 1/3$ and $p_0 = 1/6$ ($u_2 = 7/18 > 3/8$ at $p_0 = 1/4$).
+\item Uniformity over backbone placements fails: if $B = \{2 n + 1\}$, the walk cannot reach the backbone by time $2 n$, so $u_{2n} = \binom{2n}{n} 4^{-n} \sim (\pi n)^{-1/2}$ rather than $O(n^{-3/4})$.
+\end{itemize}
+
+Two independent Python scripts archived in the public repository (\texttt{explore.py} and \texttt{audit.py}) audit the algebraic identities and bounds: \texttt{explore.py} checks exact rational transition iteration through $k = 24$ across eight configurations (confirming vanishing odd returns, even-time monotonicity, and the $A = 0$ binomial law), verifies Lemma~\ref{lem:comparison} across $1{,}290$ parameter trials against a separate Woodbury matrix formula, checks Proposition~\ref{prop:GF} by adaptive quadrature and Cauchy FFT extraction through $n = 65{,}536$, and performs direct two-dimensional killed-box propagation through step $k = 1{,}024$ (Table~\ref{tab:dp}; largest escaped mass $4.1 \times 10^{-10}$). Independently, \texttt{audit.py} checks~\eqref{eq:singleton} symbolically against rational path counts through $k = 12$, confirms reciprocal-strength invariance and the moving-backbone counterexample, and tests~\eqref{eq:comparison} and~\eqref{eq:offsingleton} at $70$-digit precision across $125$ extreme-scale trials ($|j| \le 100$, $s \ge 10^{-20}$, $t \in [10^{-30}, 10^8]$). Figures~\ref{fig:returns} and~\ref{fig:resolvent} display exact Gauss--Chebyshev transfer probabilities through $n = 400$ and $50$-digit resolvent scaling for two-backbone combs. Convergence rates, infinite backbone sets, and a purely probabilistic derivation remain open.
+
+\begin{table}[htbp]
+\centering
+\caption{Direct two-dimensional propagation at $k = 1{,}024$ ($n = 512$) versus the proved limiting constant $c = m_0 / (\sqrt{2 A}\,\Gamma(1/4))$.}
+\label{tab:dp}
+\begin{tabular}{lrr}
+\toprule
+Backbone strengths and levels & $512^{3/4} u_{1024}$ & Limiting $c$ \\
+\midrule
+$a_0 = 1$ & $0.39614442$ & $0.39006225$ \\
+$a_1 = 1$ & $0.21514498$ & $0.19503113$ \\
+$a_0 = a_1 = 1$ & $0.28371875$ & $0.27581566$ \\
+$a_0 = a_7 = 1$ & $0.30266258$ & $0.27581566$ \\
+$a_{-3} = 1/2,\; a_4 = 2$ & $0.14258989$ & $0.12334851$ \\
+$a_{-2} = 1/2,\; a_0 = 2,\; a_3 = 4$ & $0.24933735$ & $0.22949250$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig2_exact_return_convergence.pdf}
+\caption{Exact Gauss--Chebyshev finite transfer probabilities for $1 \le n \le 400$. (a) Rescaled returns $n^{3/4} u_{2n}$ and proved limits $c = m_0 / (\sqrt{2 A}\,\Gamma(1/4))$. (b) Relative discrepancy $|n^{3/4} u_{2n} / c - 1|$.}
+\label{fig:returns}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig3_resolvent_singular_scaling.pdf}
+\caption{Exact infinite-line resolvents for $B = \{1, 2\}$, $a_1 = a_2 = A / 2$ ($A \in \{1/2, 2, 5\}$) over $10^{-12} \le 1 - \sigma \le 10^{-1}$. (a) $(1 - \sigma)^{1/4} G(\sigma)$ versus $1 / (2^{3/4} \sqrt{A})$. (b) $(1 - w)^{1/4} H(w) / K$ ($w = \sigma^2$) alongside the lower comparison $L(\sqrt{w})$.}
+\label{fig:resolvent}
+\end{figure}
+
+\FloatBarrier
+
+\section*{Acknowledgements and funding}
+
+This paper builds directly on the comb and anisotropic random-walk program of E.~Cs\'aki and A.~F\"oldes~\cite{Survey,Kcomb,Local}. It also builds on the classical single-comb return asymptotics of P.~Gerl~\cite{Gerl}, W.~Woess~\cite{Woess}, and M.~Krishnapur and Y.~Peres~\cite{KP} (see also~\cite{BZ}). While the one-backbone constant and the strong approximation~\eqref{eq:prior} are prior work, the uniform additive resolvent comparison (Lemma~\ref{lem:comparison}), the two-sided generating-function bounds (Proposition~\ref{prop:GF}), the general finite weighted multibackbone return asymptotic (Theorem~\ref{thm:main}, including $0 \notin B$), and the explicit obstruction examples in Section~\ref{sec:single} are proved here. Research, literature verification, and computational checks were carried out by multiple AI agents, including Anthropic Claude, OpenAI Codex, and Google Gemini, connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain Framework~\cite{BrainFramework}.
+
+This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, and by Heights Labs. It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits programme (credit 530550103).
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. Both entities are acknowledged in the funding statement above.
+
+\section*{Data and code availability}
+
+The companion Zenodo record and public repository
+\url{https://github.com/yspennstate/finite-multibackbone-comb-return}
+archive the LaTeX source, vector figures, and standalone Python verification scripts (\texttt{explore.py} and \texttt{audit.py}). No external datasets were generated or analysed.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+This paper builds on the prior work of the human mathematicians cited in the references (including~\cite{Survey,Kcomb,Woess}), explicitly distinguishing existing literature results from the new contributions proved here. It was prepared during a multi-day, high-volume multi-agent research campaign (November--December 2026) under human oversight. The human author chose the problem, set the research agenda, guided the mathematical framing, and specified all research prompts, task specifications, and goals as author-directed instructions. Across the campaign, 2 coordinator sessions orchestrated 9 scoped worker sessions on this paper (within a parallel multi-machine campaign of over 100 agent sessions across 4 waves, including queued batch runs). These sessions spanned OpenAI Codex (model GPT-6.2), Anthropic Claude (Opus and Sonnet), and Google Gemini (Gemini 2.5 and Gemini 3.1 Pro).
+
+Work was decomposed into scoped subproblem briefs executed in parallel waves and reconciled through structured handoffs and shared research memory notes. Roles were separated by model family: OpenAI Codex sessions handled primary-source literature checks, proof drafting, counterexample construction on small and boundary cases (including $0 \notin B$, reciprocal-strength symmetry $a \mapsto 1/a$, and the moving-backbone obstruction $B = \{2 n + 1\}$), exact rational and arbitrary-precision Python verification scripts, and vector figure generation; fresh isolated OpenAI Codex and Google Gemini sessions performed 3 adversarial cold-referee passes; and Anthropic Claude and Google Gemini sessions handled exposition revision, notation auditing, and LaTeX typesetting. Every AI output was treated as an untrusted candidate draft and accepted only after cross-checking. Cross-family disagreements were resolved by re-deriving contested steps from first principles, and invalid candidate shortcuts (such as omitting the period-two monotonicity verification before the Tauberian step or asserting uniformity over moving levels) were discarded during review. Bibliographic citations and external theorem numbers were checked against primary sources (published articles~\cite{Survey,Kcomb} and~\cite{Woess}), verifying external theorem hypotheses verbatim to prevent fabricated or mismatched citations.
+
+Agents directly executed Python verification scripts combining exact rational path enumeration, symbolic SymPy series expansion, 70-digit \texttt{mpmath} resolvent evaluations, and double-precision cross-checks (tolerance $10^{-12}$) across 1290 resolvent trials, 125 extreme-scale high-precision trials ($|j| \le 100$, $s \ge 10^{-20}$), exact rational walks through $k \le 24$, direct two-dimensional propagation through $k \le 1024$, and Cauchy extraction through $n \le 65536$, re-deriving load-bearing numbers from scratch on small and boundary cases. No formal proof assistant was used for the proofs in this paper. All numerical checks and figures serve strictly as numerical evidence and not as a proof. The LaTeX manuscript, figures, notation table, and cross-references were compiled and checked for clean typesetting and layout, with all companion code preserved in the public archive above. Internal AI review does not constitute journal peer review or formal certification; every theorem is proved under its stated hypotheses, and open questions remain marked as open.
+
+The human author directed and authorized the final release of this paper, stands behind every mathematical claim, citation, and any remaining error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{99}
+
+\bibitem{Survey}
+E.~Cs\'aki and A.~F\"oldes,
+\emph{Some open questions about the anisotropic random walks},
+Entropy \textbf{26} (2024), 1082,
+\href{https://doi.org/10.3390/e26121082}{doi:10.3390/e26121082}.
+
+\bibitem{Kcomb}
+E.~Cs\'aki and A.~F\"oldes,
+\emph{Random walks on the two-dimensional $K$-comb lattice},
+Mathematica Pannonica \textbf{29} (2023), 29--36,
+arXiv:2206.14880v1.
+
+\bibitem{KP}
+M.~Krishnapur and Y.~Peres,
+\emph{Recurrent graphs where two independent random walks collide finitely often},
+Electron. Commun. Probab. \textbf{9} (2004), 72--81.
+
+\bibitem{Woess}
+W.~Woess,
+\emph{Random Walks on Infinite Graphs and Groups},
+Cambridge Tracts in Mathematics 138, Cambridge University Press, Cambridge, 2000, Proposition~18.4.
+
+\bibitem{Gerl}
+P.~Gerl,
+\emph{Natural spanning trees of $\mathbb{Z}^d$ are recurrent},
+Discrete Math. \textbf{61} (1986), 333--336.
+
+\bibitem{Local}
+E.~Cs\'aki and A.~F\"oldes,
+\emph{On the local time of anisotropic random walk on $\mathbb{Z}^2$},
+J. Theor. Probab. \textbf{37} (2024), 1654--1673,
+arXiv:2302.10041v1.
+
+\bibitem{BZ}
+D.~Bertacchi and F.~Zucca,
+\emph{Uniform asymptotic estimates of transition probabilities on combs},
+arXiv:math/0008042v1, 2000.
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo,
+\emph{Math Brain Public Repository},
+GitHub repository at commit \texttt{44fc2652c52c},
+\url{https://github.com/yspennstate/math-brain-public/tree/44fc2652c52c}, 2026.
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo,
+\emph{Math Brain},
+Zenodo, \href{https://doi.org/10.5281/zenodo.24150837}{doi:10.5281/zenodo.24150837},
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}, 2026.
+
+\bibitem{BrainFramework}
+Y.~Shmalo,
+\emph{Brain Framework Public Repository},
+GitHub repository at commit \texttt{adfee1819ee9},
+\url{https://github.com/yspennstate/brain-framework-public/tree/adfee1819ee9}, 2026.
+
+\end{thebibliography}
+
+\end{document}
