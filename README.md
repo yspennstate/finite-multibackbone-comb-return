@@ -12,7 +12,7 @@ via an explicit uniform additive resolvent comparison, two-sided generating-func
 
 ## Contents
 
-- `main.tex` / `main.pdf`: Full paper in `amsart` format.
+- `main.tex` / [`main.pdf`](main.pdf): Full paper in `amsart` format.
 - `figures/`: Vector PDF figures (`fig1_multibackbone_comb_geometry.pdf`, `fig2_exact_return_convergence.pdf`, `fig3_resolvent_singular_scaling.pdf`).
 - `explore.py` and `audit.py`: Independent exact-rational, symbolic, 70-digit arbitrary-precision, and direct 2D propagation verification scripts.
 
